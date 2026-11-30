@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המדף - ניהול קטגוריות</title>
+    <link rel="stylesheet" href="../../shared/css/style.css">
+    <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="logo">המ<span class="logo-daf">דף</span></h1>    </header>
+
+    <main class="container">
+        <h2>ניהול קטגוריות</h2>
+
+        <div id="message" class="message" hidden></div>
+
+        <form id="category-form" class="card category-form">
+            <label for="category-name">שם הקטגוריה</label>
+            <input type="text" id="category-name" maxlength="30" autocomplete="off">
+            <button type="submit" id="save-button">הוספה</button>
+            <button type="button" id="cancel-button" class="secondary" hidden>ביטול</button>
+        </form>
+
+        <div class="card table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>קטגוריה</th>
+                        <th>מספר ספרים</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody id="categories-body"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="../../shared/js/storage.js"></script>
+    <script src="../../shared/js/data.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="categories.js"></script>
+</body>
+</html>

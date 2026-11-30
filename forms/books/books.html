@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המדף - ניהול ספרים</title>
+    <link rel="stylesheet" href="../../shared/css/style.css">
+    <link rel="stylesheet" href="books.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="logo">המ<span class="logo-daf">דף</span></h1>
+    </header>
+
+    <main class="container">
+        <h2>ניהול ספרים</h2>
+
+        <div id="message" class="message" hidden></div>
+
+        <button type="button" id="new-book-button">הוספת ספר חדש</button>
+
+        <!-- טופס הוספה ועריכה -->
+        <form id="book-form" class="card" novalidate hidden>
+            <h3 id="form-title">הוספת ספר</h3>
+
+            <div class="form-grid">
+                <label>
+                    מק״ט
+                    <input type="text" id="book-sku" placeholder="ייקבע אוטומטית" readonly>
+                </label>
+                <label>
+                    שם הספר *
+                    <input type="text" id="book-name">
+                </label>
+                <label>
+                    קטגוריה *
+                    <select id="book-category">
+                        <option value="">בחירת קטגוריה</option>
+                    </select>
+                </label>
+                <label>
+                    שם הסופר *
+                    <input type="text" id="book-author">
+                </label>
+                <label>
+                    מחיר עלות *
+                    <input type="number" id="book-cost" min="0" step="0.1">
+                </label>
+                <label>
+                    מחיר מכירה *
+                    <input type="number" id="book-price" min="0" step="0.1">
+                </label>
+                <label>
+                    כמות במלאי *
+                    <input type="number" id="book-stock" min="0" step="1">
+                </label>
+                <label>
+                    סף מלאי מינימלי *
+                    <input type="number" id="book-min-stock" min="0" step="1">
+                </label>
+                <label>
+                    מספר עמודים
+                    <input type="number" id="book-pages" min="1" step="1">
+                </label>
+                <label>
+                    הוצאה לאור
+                    <input type="text" id="book-publisher">
+                </label>
+                <label>
+                    שנת הוצאה
+                    <input type="number" id="book-year" min="1" step="1">
+                </label>
+                <label class="full-row">
+                    תיאור
+                    <textarea id="book-description" rows="3"></textarea>
+                </label>
+                <label class="full-row">
+                    תמונת כריכה (עד 1MB)
+                    <input type="file" id="book-image" accept="image/*">
+                </label>
+            </div>
+
+            <div class="image-area">
+                <img id="image-preview" alt="תצוגה מקדימה" hidden>
+                <button type="button" id="remove-image-button" class="secondary" hidden>הסרת התמונה</button>
+            </div>
+
+            <button type="submit">שמירה</button>
+            <button type="button" id="cancel-button" class="secondary">ביטול</button>
+        </form>
+
+        <!-- חיפוש, סינון ומיון -->
+        <section class="card filters">
+            <label>
+                חיפוש לפי שם
+                <input type="text" id="search-input">
+            </label>
+            <label>
+                קטגוריה
+                <select id="filter-category">
+                    <option value="">הכול</option>
+                </select>
+            </label>
+            <label>
+                מצב מלאי
+                <select id="filter-status">
+                    <option value="">הכול</option>
+                    <option value="תקין">תקין</option>
+                    <option value="נמוך">נמוך</option>
+                    <option value="אזל">אזל</option>
+                </select>
+            </label>
+            <label>
+                מחיר עד
+                <input type="number" id="filter-price" min="0">
+            </label>
+            <label>
+                מיון לפי
+                <select id="sort-by">
+                    <option value="name">שם</option>
+                    <option value="price">מחיר</option>
+                    <option value="stock">כמות במלאי</option>
+                </select>
+            </label>
+        </section>
+
+        <p id="stock-alert" class="stock-alert" hidden></p>
+
+        <div class="card table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>תמונה</th>
+                        <th>מק״ט</th>
+                        <th>שם הספר</th>
+                        <th>קטגוריה</th>
+                        <th>מחיר</th>
+                        <th>מלאי</th>
+                        <th>מצב המלאי</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody id="books-body"></tbody>
+            </table>
+            <p id="no-results" hidden>לא נמצאו ספרים מתאימים.</p>
+        </div>
+    </main>
+
+    <!-- חלון פרטי ספר -->
+    <dialog id="details-dialog">
+        <div id="details-content"></div>
+        <button type="button" id="close-details-button">סגירה</button>
+    </dialog>
+
+    <script src="../../shared/js/storage.js"></script>
+    <script src="../../shared/js/data.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="books.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Design for the categories form only */
+
+.category-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+    .category-form input {
+        flex: 1;
+        min-width: 180px;
+    }
+
+td button {
+    margin-left: 8px;
+}

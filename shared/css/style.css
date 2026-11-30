@@ -1,0 +1,121 @@
+/* Shared design for all forms */
+
+:root {
+    --navy: #1f3a5f;
+    --cream: #faf7f0;
+    --gold: #c9a227;
+    --green: #2e7d4f;
+    --red: #b3362d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: #222;
+}
+
+.site-header {
+    background: var(--navy);
+    color: white;
+    padding: 12px 24px;
+}
+
+.logo {
+    margin: 0;
+}
+
+.logo-daf {
+    font-family: "Guttman Yad-Brush", "Guttman Yad", David, serif;
+    font-size: 1.35em;
+    color: var(--gold);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h2 {
+    color: var(--navy);
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+input,
+select {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--gold);
+    color: #222;
+}
+
+    button.secondary {
+        background: #ddd;
+    }
+
+    button.danger {
+        background: var(--red);
+        color: white;
+    }
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: right;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    color: white;
+}
+
+    .message.success {
+        background: var(--green);
+    }
+
+    .message.error {
+        background: var(--red);
+    }
